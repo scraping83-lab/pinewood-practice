@@ -20,6 +20,8 @@ place=$(curl -sI "$base/old-menu" | grep -i "^location:")
 
 curl -sI -H "Accept-Encoding: gzip" "$base/style.css" | grep -qi "^content-encoding: gzip" && ok "css is gzipped" || bad "css is gzipped"
 
+curl -sI "$base/img/logo.png" | grep -qi "^cache-control: max-age=2592000" && ok "images cached for 30 days" || bad "images cached for 30 days"
+
 size=$(docker image inspect bakery --format '{{.Size}}')
 [ "$size" -lt 100000000 ] && ok "image under 100 MB" || bad "image under 100 MB"
 
